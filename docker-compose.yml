@@ -30,7 +30,8 @@ services:
       JWT_SECRET: mySuperSecretKeyForJwtTokensThatIsLongEnoughAndSecureForProduction
       JWT_EXPIRATION: 86400000
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   frontend:
     build:
