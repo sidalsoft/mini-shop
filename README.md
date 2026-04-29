@@ -40,6 +40,11 @@ Password: admin
 docker-compose → clone → build → run 🚀
 ```
 
+## 🌐 Repositories
+
+* Frontend: https://github.com/sidalsoft/mini-shop-frontend
+* Backend: https://github.com/sidalsoft/mini-shop-backend
+  
 ---
 
 # 🧱 Архитектура
