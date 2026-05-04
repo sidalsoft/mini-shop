@@ -1,7 +1,7 @@
-# 🛒 Mini Shop (Fullstack E-commerce)
+# 🛒 Mini Shop (Fullstack E-commerce, .NET)
 
 Тестовое задание: полноценное fullstack приложение интернет-магазина.
-Проект демонстрирует разработку backend + frontend + DevOps (Docker).
+Проект демонстрирует разработку **Backend (.NET) + Frontend (React) + DevOps (Docker)**.
 
 ---
 
@@ -17,7 +17,9 @@ docker-compose up --build
 
 * Frontend: http://localhost:3000
 * Backend API: http://localhost:8080
-* Swagger: http://localhost:8080/swagger-ui.html
+* Swagger: http://localhost:8080/swagger
+
+---
 
 ## 🔐 Данные администратора
 
@@ -42,9 +44,9 @@ docker-compose → clone → build → run 🚀
 
 ## 🌐 Repositories
 
-* Frontend: https://github.com/sidalsoft/mini-shop-frontend
-* Backend: https://github.com/sidalsoft/mini-shop-backend
-  
+Frontend: https://github.com/sidalsoft/mini-shop-frontend#net  
+Backend (.NET): https://github.com/sidalsoft/mini-shop-backend-net
+
 ---
 
 # 🧱 Архитектура
@@ -52,11 +54,11 @@ docker-compose → clone → build → run 🚀
 ```text
 Frontend (React)
         ↓
-REST API (Spring Boot)
+REST API (.NET Web API)
         ↓
-Service Layer
+Application Layer
         ↓
-Repository (JPA)
+Infrastructure Layer (EF Core)
         ↓
 PostgreSQL
 ```
@@ -100,7 +102,6 @@ PostgreSQL
     * адрес
 * История заказов
 * Статусы
-* Дата создания
 
 ---
 
@@ -119,24 +120,14 @@ PostgreSQL
 
 ---
 
-# 🔐 Безопасность
-
-* Spring Security
-* JWT
-* RBAC (Role-Based Access Control)
-
----
-
 # 🧰 Технологии
 
 ## Backend
 
-* Java 17
-* Spring Boot
-* Spring Security
-* JPA / Hibernate
-* PostgreSQL
-* Liquibase
+- .NET 8
+- ASP.NET Core
+- EF Core
+- PostgreSQL
 
 ## Frontend
 
@@ -155,22 +146,10 @@ PostgreSQL
 
 ---
 
-# 💎 Особенности реализации
-
-* Clean architecture (Controller → Service → Repository)
-* Soft delete
-* Global exception handler
-* DTO separation
-* Optimistic UI
-* i18n (frontend + backend)
-* ENV конфигурация (без хардкода)
-
----
-
 # 👨‍💻 Автор
 
 **Saidali S.**
-Senior Java Backend Developer
+Senior Java / .NET Backend Developer
 
 ---
 
