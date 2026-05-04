@@ -9,7 +9,7 @@ services:
     container_name: mini-shop-postgres
     restart: always
     environment:
-      POSTGRES_DB: mini_shop_db
+      POSTGRES_DB: mini_shop_net_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
@@ -19,23 +19,23 @@ services:
 
   backend:
     build:
-      context: https://github.com/sidalsoft/mini-shop-backend.git#main
-    container_name: mini-shop-backend
+      context: https://github.com/sidalsoft/mini-shop-backend-net.git#main
+      dockerfile: ./mini-shop-backend-net/Dockerfile
+    container_name: mini-shop-backend-net
     ports:
       - "8080:8080"
     environment:
-      DB_URL: jdbc:postgresql://db:5432/mini_shop_db
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
-      JWT_SECRET: mySuperSecretKeyForJwtTokensThatIsLongEnoughAndSecureForProduction
-      JWT_EXPIRATION: 86400000
+      JWT_KEY: your-very-long-secret-key-at-least-32-bytes!
+      ADMIN_EMAIL: admin@gmail.com
+      ADMIN_PASSWORD: admin
+      DB_CONNECTION: Host=db;Port=5432;Database=mini_shop_net_db;Username=postgres;Password=postgres
     depends_on:
       db:
         condition: service_healthy
 
   frontend:
     build:
-      context: https://github.com/sidalsoft/mini-shop-frontend.git#main
+      context: https://github.com/sidalsoft/mini-shop-frontend.git#net
       args:
         VITE_API_URL: http://localhost:8080/api
     container_name: mini-shop-frontend
